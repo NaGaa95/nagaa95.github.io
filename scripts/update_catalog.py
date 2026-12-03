@@ -43,10 +43,19 @@ def refresh(project):
             if len(batch) < 100:
                 break
             page += 1
-        release = max(releases, key=lambda r: r['published_at'] or r['created_at'], default=None)
+        release_tag = project.get('releaseTag')
+        if release_tag:
+            release = next((item for item in releases if item['tag_name'] == release_tag), None)
+            if release is None:
+                release = github(f'repos/{repository}/releases/tags/{quote(release_tag, safe="")}')
+                if release['draft'] or not release['published_at']:
+                    raise ValueError(f'Expected a published release for {release_tag}')
+                releases.append(release)
+        else:
+            release = max(releases, key=lambda r: r['published_at'] or r['created_at'], default=None)
         known_version = project.get('version')
         known_date = project.get('released')
-        if known_version and known_date and (not release or known_date > (release['published_at'] or release['created_at'])):
+        if not release_tag and known_version and known_date and (not release or known_date > (release['published_at'] or release['created_at'])):
             # The release list can lag behind a published release's tag endpoint.
             try:
                 known_release = github(f'repos/{repository}/releases/tags/{quote(known_version, safe="")}')
@@ -65,7 +74,8 @@ def refresh(project):
             if not version or any(char.isspace() for char in version):
                 raise ValueError(f'Expected one version in {version_file}')
             project['displayVersion'] = version
-        project.update(stars=repo['stargazers_count'], downloads=downloads, updated=repo['pushed_at'], archived=repo['archived'], branch=repo['default_branch'])
+        updated = release['published_at'] if release_tag else repo['pushed_at']
+        project.update(stars=repo['stargazers_count'], downloads=downloads, updated=updated, archived=repo['archived'], branch=repo['default_branch'])
         asset_names = project.get('downloadAssetNames')
         switch2_asset = None
         if release:

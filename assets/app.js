@@ -182,8 +182,13 @@
       if (state.console === 'all' && p.switch2DownloadUrl) {
         actions.append(node('a', { href: p.switch2DownloadUrl, class: 'button secondary' }, 'Download for Switch 2', icon('download')));
       }
+      for (const download of p.extraDownloads || []) {
+        if (state.console === 'all' || state.console === download.console) {
+          actions.append(node('a', { href: download.url, class: 'button secondary' }, download.label, icon('download')));
+        }
+      }
     }
-    const guideUrl = p.category === 'native' || p.category === 'recompilations' ? p.releaseUrl || `${p.repo}#readme` : `${p.repo}#readme`;
+    const guideUrl = p.releaseTag || p.category === 'native' || p.category === 'recompilations' ? p.releaseUrl || `${p.repo}#readme` : `${p.repo}#readme`;
     if (!switch2BuildOnly) actions.append(node('a', { href: guideUrl, class: 'button secondary' }, 'Installation guide', icon('arrow')));
     if (switch2Build && state.console === 'all') actions.append(switch2Build);
     if (!p.hideSource) actions.append(node('a', { href: p.repo, class: 'button secondary' }, 'Source code', icon('github')));
