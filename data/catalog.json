@@ -161,6 +161,44 @@
       "switch2DownloadUrl": "https://github.com/NaGaa95/aom_nx/releases/download/1.0.5/aom_nx2.nro"
     },
     {
+      "id": "ARMSX2-nx",
+      "title": "ARMSX2",
+      "category": "emulators",
+      "description": "PlayStation 2 emulation, ported to Nintendo Switch and Switch 2.",
+      "platform": "PlayStation 2",
+      "image": "assets/projects/ARMSX2-nx.jpg",
+      "imageFit": "cover",
+      "repo": "https://github.com/NaGaa95/ARMSX2-nx",
+      "version": "1.0.0",
+      "released": "2026-12-04T01:18:33Z",
+      "experimental": false,
+      "upstream": "ARMSX2/ARMSX2",
+      "continued": null,
+      "consoles": [
+        "switch-1",
+        "switch-2"
+      ],
+      "downloadAssetNames": {
+        "switch-1": "armsx2-nx.nro",
+        "switch-2": "armsx2-nx2.nro"
+      },
+      "note": "Requires a BIOS dump from your own PlayStation 2. Choose the NRO for your console.",
+      "stars": 6,
+      "downloads": 0,
+      "updated": "2026-12-04T01:18:33Z",
+      "archived": false,
+      "branch": "master",
+      "releaseUpdated": "2026-12-04T01:18:51Z",
+      "assetUpdated": "2026-12-04T01:00:27Z",
+      "releaseUrl": "https://github.com/NaGaa95/ARMSX2-nx/releases/tag/1.0.0",
+      "releaseNotes": "Based on @PalindromicBreadLoaf [Yadokari](https://github.com/PalindromicBreadLoaf/Yadokari).\r\n\r\n- Added Nintendo Switch 2 support.\r\n  - Drako3D / Vulkan / OpenGL / Zink\r\n  - Added GameShare.\r\n  - Added 120 Hz frame generation.\r\n  - Added CPU Boost Mode\r\n- Merged the latest [ARMSX2](https://github.com/ARMSX2/ARMSX2) updates.\r\n- Updated to Mesa 26.3.1 Horizon SDK.\r\n- Added OpenGL and Zink renderers.\r\n- Added LSFG frame generation on Deko3D, Drako3D and Vulkan.\r\n- Added a new launcher: game library with covers, per-game settings, BIOS and memory card setup, RetroAchievements login, network adapter and HDD, and GitHub updates.\r\n- Replaced Fullscreen UI with an in-game quick menu (L + R + Plus): save states, disc change, cheats and patches, achievements and settings.\r\n- Added controller button remapping and rumble.\r\n- Added audren audio backend.\r\n- Added UASP USB drive support.\r\n- Fixed BIOS and memory card paths on the SD card being read as relative.",
+      "prerelease": false,
+      "downloadUrl": "https://github.com/NaGaa95/ARMSX2-nx/releases/download/1.0.0/armsx2-nx.nro",
+      "assetName": "armsx2-nx.nro",
+      "assetSize": 135024617,
+      "switch2DownloadUrl": "https://github.com/NaGaa95/ARMSX2-nx/releases/download/1.0.0/armsx2-nx2.nro"
+    },
+    {
       "id": "Cemu-nx",
       "title": "Cemu",
       "category": "emulators",
