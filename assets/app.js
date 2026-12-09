@@ -188,7 +188,7 @@
         }
       }
     }
-    const guideUrl = p.releaseTag || p.category === 'native' || p.category === 'recompilations' ? p.releaseUrl || `${p.repo}#readme` : `${p.repo}#readme`;
+    const guideUrl = p.guideUrl || (p.releaseTag || p.category === 'native' || p.category === 'recompilations' ? p.releaseUrl || `${p.repo}#readme` : `${p.repo}#readme`);
     if (!switch2BuildOnly) actions.append(node('a', { href: guideUrl, class: 'button secondary' }, 'Installation guide', icon('arrow')));
     if (switch2Build && state.console === 'all') actions.append(switch2Build);
     if (!p.hideSource) actions.append(node('a', { href: p.repo, class: 'button secondary' }, 'Source code', icon('github')));
