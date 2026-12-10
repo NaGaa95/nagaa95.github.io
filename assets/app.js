@@ -77,7 +77,10 @@
   }
   function artwork(project, badge = false) {
     const wrap = node('div', { class: 'art' + (project.imageFit === 'contain' ? ' contain' : '') });
-    if (project.imageBackground) wrap.style.backgroundColor = project.imageBackground;
+    if (project.imageBackground) {
+      wrap.style.backgroundColor = project.imageBackground;
+      if (project.imageBackground === 'transparent') wrap.style.borderColor = 'transparent';
+    }
     if (project.image) {
       const img = node('img', { src: project.image, alt: '', loading: 'lazy', decoding: 'async', width: 256, height: 256 });
       img.addEventListener('error', () => { img.remove(); wrap.append(icon('native')); }, { once: true });

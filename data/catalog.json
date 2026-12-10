@@ -1757,7 +1757,8 @@
       "downloadUrl": "https://github.com/aks796/Vista/releases/download/v1.0.0-rc9/vista.nro",
       "assetName": "vista.nro",
       "assetSize": 58291284,
-      "guideUrl": "https://aks796.github.io/vista/"
+      "guideUrl": "https://aks796.github.io/vista/",
+      "imageBackground": "transparent"
     },
     {
       "id": "vcmi_nx",
