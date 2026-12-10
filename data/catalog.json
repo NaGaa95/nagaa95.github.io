@@ -1730,7 +1730,7 @@
       "id": "Vista",
       "title": "Vista",
       "category": "native",
-      "description": "Run PlayStation Vita games and homebrew natively on the original Nintendo Switch, using Xenosphere.",
+      "description": "Run PlayStation Vita games and homebrew natively on the original Nintendo Switch.",
       "platform": "PlayStation Vita",
       "image": "assets/projects/Vista.png",
       "imageFit": "cover",
