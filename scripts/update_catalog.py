@@ -30,6 +30,8 @@ def github(path):
 
 def refresh(project):
     project = dict(project)
+    if project.get('comingSoon'):
+        return project, None
     try:
         repository = project['repo'].removeprefix('https://github.com/').strip('/')
         if len(repository.split('/')) != 2 or project['repo'] != 'https://github.com/' + repository:

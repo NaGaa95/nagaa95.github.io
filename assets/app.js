@@ -106,7 +106,7 @@
     $('categories').replaceChildren(...buttons);
   }
   function projectCard(p) {
-    const version = projectVersion(p) || (p.directLink ? 'Official repository' : 'Source only');
+    const version = p.comingSoon ? 'Coming soon' : projectVersion(p) || (p.directLink ? 'Official repository' : 'Source only');
     const footer = node('div', { class: 'card-footer' }, node('span', {}, version), node('span', { class: 'card-stars', 'aria-label': `${p.stars} GitHub stars` }, icon('star'), new Intl.NumberFormat('en').format(p.stars)));
     const article = node('article', { class: 'project-card', 'data-project': p.id }, node('a', { href: p.directLink ? p.repo : `#project/${encodeURIComponent(p.id)}`, 'aria-label': `${p.title} — ${p.directLink ? 'official repository' : p.archived ? 'archived project' : p.experimental ? 'experimental project' : 'details and downloads'}` }, artwork(p, true), node('h4', { class: 'card-title' }, p.title), footer));
     if (p.continued) article.append(node('a', { class: 'continued-link', href: p.continued }, 'Continued by Chansey', icon('external')));
@@ -168,7 +168,7 @@
   function showProject(p) {
     if (!dialog.open) returnFocus = document.activeElement;
     const switch2BuildOnly = state.console === 'switch-2' && p.switch2BuildUrl;
-    const meta = [[switch2BuildOnly ? 'Latest upstream release' : 'Latest version', p.displayVersion || p.version || 'Source only'], ['Release date', formatDate(p.released)], ['GitHub stars', new Intl.NumberFormat('en').format(p.stars)]];
+    const meta = p.comingSoon ? [['Status', 'Coming soon']] : [[switch2BuildOnly ? 'Latest upstream release' : 'Latest version', p.displayVersion || p.version || 'Source only'], ['Release date', formatDate(p.released)], ['GitHub stars', new Intl.NumberFormat('en').format(p.stars)]];
     const details = node('dl', { class: 'dialog-meta' }, ...meta.map(([label, value]) => node('div', {}, node('dt', {}, label), node('dd', {}, value))));
     const note = node('aside', { class: `project-note${p.archived || p.experimental ? ' warning' : ''}` }, node('strong', {}, p.archived ? 'Archived project' : p.experimental ? 'Experimental build' : p.category === 'tools' ? 'Before you install' : 'What you need'), p.note);
     const actions = node('div', { class: 'dialog-actions' });
@@ -192,12 +192,12 @@
       }
     }
     const guideUrl = p.guideUrl || (p.releaseTag || p.category === 'native' || p.category === 'recompilations' ? p.releaseUrl || `${p.repo}#readme` : `${p.repo}#readme`);
-    if (!switch2BuildOnly) actions.append(node('a', { href: guideUrl, class: 'button secondary' }, 'Installation guide', icon('arrow')));
+    if (!switch2BuildOnly && !p.comingSoon) actions.append(node('a', { href: guideUrl, class: 'button secondary' }, 'Installation guide', icon('arrow')));
     if (switch2Build && state.console === 'all') actions.append(switch2Build);
     if (!p.hideSource) actions.append(node('a', { href: p.repo, class: 'button secondary' }, 'Source code', icon('github')));
-    const credits = node('p', { class: 'dialog-credits' }, `Repository: ${p.repo.replace('https://github.com/', '')}. `);
+    const credits = node('p', { class: 'dialog-credits' }, p.comingSoon ? '' : `Repository: ${p.repo.replace('https://github.com/', '')}. `);
     if (p.upstream) credits.append('Based on ', node('a', { href: `https://github.com/${p.upstream}` }, p.upstream), '. ');
-    credits.append('See the project for full credits and licensing.');
+    if (!p.comingSoon) credits.append('See the project for full credits and licensing.');
     const children = [node('div', { class: 'dialog-header' }, artwork(p), node('div', {}, node('p', { class: 'dialog-category' }, CATEGORIES[p.category].label), node('h2', { id: 'dialog-title' }, p.title))), node('p', { class: 'dialog-description' }, p.description), details, note, actions, credits];
     if (p.releaseNotes) children.push(node('details', { class: 'release-notes' }, node('summary', {}, 'Release notes'), node('pre', {}, p.releaseNotes)));
     $('dialog-content').replaceChildren(...children);
