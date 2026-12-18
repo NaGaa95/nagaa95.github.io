@@ -204,7 +204,7 @@
       "category": "emulators",
       "description": "An upcoming emulator for Nintendo Switch.",
       "platform": "Homebrew",
-      "image": null,
+      "image": "assets/projects/Spectra.jpg",
       "repo": "https://github.com/aks796/Spectra",
       "branch": "main",
       "stars": 0,
@@ -229,7 +229,8 @@
       ],
       "downloads": 0,
       "releaseUpdated": null,
-      "assetUpdated": null
+      "assetUpdated": null,
+      "imageFit": "cover"
     },
     {
       "id": "Cemu-nx",
